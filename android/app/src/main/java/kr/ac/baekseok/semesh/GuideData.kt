@@ -193,7 +193,7 @@ class GuideData {
                     "지원 대상과 조건은 정부 및 지자체 정책에 따라 달라질 수 있습니다. 정확한 정보는 " +
                     "전세사기피해자 지원관리시스템 또는 전세피해지원센터에서 확인하세요. " +
                     "허위 신청 시 지원이 제한되고 관련 법령에 따라 처벌받을 수 있습니다.",
-                    url = "https://jeonse.lh.or.kr")
+                    url = "https://jeonse.kgeop.go.kr")
             ),
             source = "SEMESH 웹 '정부 보상' 페이지"
         ),
@@ -212,7 +212,7 @@ class GuideData {
                 GuideItem("주택도시보증공사 (HUG)",
                     "전세보증보험 보증사고 처리, 보증금 대위변제",
                     phone = "1566-9009", url = "https://www.khug.or.kr"),
-                GuideItem("서울시 전세피해 지원센터",
+                GuideItem("서울시 전·월세 종합지원센터",
                     "서울 거주자 대상, 법률·복지·금융 통합 지원",
                     phone = "02-2133-1200", url = "https://housing.seoul.go.kr"),
                 GuideItem("법률홈닥터 (법무부)",

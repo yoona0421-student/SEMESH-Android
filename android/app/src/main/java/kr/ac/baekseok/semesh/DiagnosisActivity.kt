@@ -2,7 +2,6 @@ package kr.ac.baekseok.semesh
 
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -19,8 +18,8 @@ class DiagnosisActivity : AppCompatActivity() {
 
     private lateinit var tvStep: TextView
     private lateinit var pbStep: ProgressBar
-    private lateinit var btnPrev: Button
-    private lateinit var btnNext: Button
+    private lateinit var btnPrev: TextView   // 버튼 모양을 바꾸려고 TextView에 클릭을 붙임
+    private lateinit var btnNext: TextView
 
     // 1단계 입력
     private lateinit var rgHouseType: RadioGroup

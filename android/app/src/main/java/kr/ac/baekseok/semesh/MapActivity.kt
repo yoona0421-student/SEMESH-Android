@@ -3,14 +3,14 @@ package kr.ac.baekseok.semesh
 import android.os.Bundle
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.Button
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
 // 지도 화면: 위험등급 지도(map.html)를 WebView로 보여줌
 class MapActivity : AppCompatActivity() {
 
     private lateinit var webMap: WebView
-    private lateinit var btnMapBack: Button
+    private lateinit var btnMapBack: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
