@@ -7,6 +7,7 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ProgressBar
+import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
@@ -24,8 +25,10 @@ class DiagnosisActivity : AppCompatActivity() {
     private lateinit var rgHouseType: RadioGroup
     private lateinit var edtDeposit: EditText
     private lateinit var edtPrice: EditText
+    private lateinit var edtLoan: EditText   // 집주인 대출(선택)
 
     // 4단계 결과
+    private lateinit var tvResultTitle: TextView
     private lateinit var tvResult: TextView
 
     // 단계별 묶음(LinearLayout)을 배열에 넣어 두면 번호(0~3)로 쉽게 보이기/숨기기 할 수 있다
@@ -49,6 +52,8 @@ class DiagnosisActivity : AppCompatActivity() {
         rgHouseType = findViewById(R.id.rgHouseType)
         edtDeposit = findViewById(R.id.edtDeposit)
         edtPrice = findViewById(R.id.edtPrice)
+        edtLoan = findViewById(R.id.edtLoan)
+        tvResultTitle = findViewById(R.id.tvResultTitle)
         tvResult = findViewById(R.id.tvResult)
 
         steps = arrayOf(
@@ -111,20 +116,46 @@ class DiagnosisActivity : AppCompatActivity() {
             Toast.makeText(applicationContext, "보증금과 시세를 모두 입력하세요", Toast.LENGTH_SHORT).show()
             return false
         }
+        // 시세가 0이면 나눗셈을 할 수 없다
+        if (edtPrice.text.toString().toDouble() <= 0) {
+            Toast.makeText(applicationContext, "시세는 0보다 커야 해요", Toast.LENGTH_SHORT).show()
+            return false
+        }
         return true
     }
 
     // 결과 만들기
-    // TODO: 판정 기준(전세가율 몇 % 이상이 위험인지, 체크 항목 가중치)은 자료 조사 후 확정.
-    //       지금은 화면 흐름 확인용으로 "전세가율"과 "체크 안 한 항목 수"만 보여준다.
+    //
+    // [판정 기준과 출처]
+    //  ① 부채비율 = (전세 보증금 + 집주인 대출) ÷ 매매 시세 × 100
+    //     - 90% 초과 → 위험 : HUG 전세보증금반환보증은 (보증금 + 선순위채권)이 주택가격의 90% 이내여야
+    //                        가입할 수 있다 (2023.5 강화, 2024.1부터 갱신도 90%). 넘으면 보증보험 가입이 거절된다.
+    //     - 80% 초과 → 주의 : 경매 평균 낙찰가율이 약 80%라서, 이보다 높으면 집이 경매로 넘어갔을 때
+    //                        보증금을 다 돌려받지 못할 수 있다 (언론·업계에서 통상 쓰는 '깡통전세' 위험 신호).
+    //     - 80% 이하 → 양호
+    //     집주인 대출을 비워 두면 0으로 계산 → 이때는 보통의 '전세가율'과 같다.
+    //  ② 체크리스트: 8개 항목 모두 공식 기관이 계약 전·중에 권하는 확인 사항이라
+    //     항목마다 점수를 매기지 않고, 확인하지 않은 항목이 하나라도 있으면 '주의'로 본다.
+    //  ③ 최종 판정 = ①과 ② 중 더 나쁜 쪽
+    //  ④ 지역 위험등급(메인 화면에서 찾은 값)은 집 한 채의 위험이 아니라 '지역끼리 비교한 값'이라
+    //     최종 판정에는 넣지 않고 참고로만 보여준다.
     fun makeResult() {
         val deposit = edtDeposit.text.toString().toDouble()
         val price = edtPrice.text.toString().toDouble()
+        // 대출 칸은 비워 둘 수 있다 → 비었으면 0
+        val loan = if (edtLoan.text.isEmpty()) 0.0 else edtLoan.text.toString().toDouble()
 
-        // 전세가율 = 보증금 ÷ 매매 시세 × 100. 높을수록 집값이 떨어졌을 때 보증금을 못 돌려받을 위험이 큼
-        val ratio = if (price > 0) deposit / price * 100 else 0.0
+        val ratio = (deposit + loan) / price * 100
 
-        var missing = ""   // 체크 안 한 항목 목록
+        // ① 부채비율 판정 (0=양호, 1=주의, 2=위험)
+        val ratioLevel = when {
+            ratio > 90 -> 2
+            ratio > 80 -> 1
+            else -> 0
+        }
+
+        // ② 체크 안 한 항목 모으기
+        var missing = ""
         var missingCount = 0
         for (chk in checks) {
             if (!chk.isChecked) {
@@ -132,15 +163,55 @@ class DiagnosisActivity : AppCompatActivity() {
                 missingCount++
             }
         }
+        val checkLevel = if (missingCount > 0) 1 else 0
 
-        var result = "전세가율: ${"%.1f".format(ratio)}%\n"
-        result += "확인하지 않은 항목: ${missingCount}개 / ${checks.size}개\n\n"
-        if (missingCount > 0) {
-            result += "다시 확인해 보세요\n$missing"
-        } else {
-            result += "모든 항목을 확인했어요"
+        // ③ 최종 판정: 둘 중 큰 값
+        val level = maxOf(ratioLevel, checkLevel)
+        val levelNames = arrayOf("양호", "주의", "위험")
+        val levelColors = arrayOf(R.color.risk_low, R.color.risk_mid, R.color.risk_high)
+
+        tvResultTitle.text = "진단 결과: ${levelNames[level]}"
+        steps[3].setBackgroundColor(getColor(levelColors[level]))  // 결과 영역 배경색
+
+        // ── 결과 문장 ──
+        var result = ""
+
+        result += "[1] 보증금 + 대출 비율: ${"%.1f".format(ratio)}% → ${levelNames[ratioLevel]}\n"
+        if (loan == 0.0) result += "(집주인 대출을 입력하지 않아 보증금만으로 계산했어요)\n"
+        result += when (ratioLevel) {
+            2 -> "90%를 넘어 HUG 전세보증보험에 가입할 수 없는 수준이에요. 계약을 다시 생각해 보세요.\n"
+            1 -> "80%를 넘으면 집이 경매로 넘어갔을 때 보증금을 다 돌려받지 못할 수 있어요.\n"
+            else -> "80% 이하로 비교적 안전한 범위예요.\n"
         }
-        // TODO(3주차): 메인 화면에서 찾은 내 지역 위험등급도 결과에 함께 표시
+
+        // 빌라·오피스텔·다가구는 시세를 알기 어렵고, HUG는 공시가격의 140%를 주택가격으로 보는 경우가 많다
+        val typeId = rgHouseType.checkedRadioButtonId
+        val houseType = findViewById<RadioButton>(typeId).text.toString()
+        if (houseType != "아파트") {
+            result += "※ $houseType 은(는) 시세가 부풀려진 경우가 많아요. " +
+                    "보증금이 공시가격의 126% 이내인지도 확인하세요 (HUG 보증 기준).\n"
+        }
+
+        result += "\n[2] 체크리스트: ${checks.size - missingCount} / ${checks.size}개 확인 → ${levelNames[checkLevel]}\n"
+        if (missingCount > 0) {
+            result += "아래 항목을 다시 확인해 보세요\n$missing"
+        } else {
+            result += "모든 항목을 확인했어요\n"
+        }
+
+        // ④ 메인 화면에서 넘겨준 지역 위험등급 (없으면 안내)
+        val place = intent.getStringExtra("place")
+        val regionGrade = intent.getStringExtra("grade")
+        result += "\n[참고] 내 지역 위험등급: "
+        result += if (place != null && regionGrade != null) {
+            "$place · $regionGrade\n('안전'도 사기가 없다는 뜻이 아니라 다른 지역보다 상대적으로 낮다는 뜻이에요)"
+        } else {
+            "-\n(메인 화면에서 [내 위치로 확인하기]를 먼저 누르면 함께 보여요)"
+        }
+
+        result += "\n\n이 결과는 입력한 값으로 계산한 참고용이에요. 실제 계약 전에는 등기부등본과 " +
+                "안심전세 앱 등으로 꼭 다시 확인하세요."
+
         tvResult.text = result
     }
 }//DiagnosisActivity
