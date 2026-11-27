@@ -2,9 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- 지도(WebView)의 배경 지도 타일을 인터넷에서 받아오기 때문에 필요 -->
+    <!-- 인터넷: 지도 배경·주소 변환에 필요 -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- 3주차: GPS로 내 위치를 받을 때 사용 (지금은 선언만 해 둠) -->
+    <!-- 위치: GPS로 내 위치 찾기 -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
@@ -18,24 +18,25 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SEMESH">
 
-        <!-- 첫 화면: 앱을 켜면 가장 먼저 보이는 화면 (LAUNCHER) -->
+        <!-- 첫 화면 (제목 줄 없는 테마) -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.SEMESH.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- 화면이 추가되면 여기에 꼭 등록해야 한다 (등록 안 하면 화면 이동 시 앱이 꺼짐) -->
+        <!-- 화면은 여기에 꼭 등록 (안 하면 이동할 때 앱이 꺼짐) -->
         <activity android:name=".MapActivity" />
         <activity android:name=".DiagnosisActivity" />
         <activity android:name=".GuideActivity" />
         <activity android:name=".GuideDetailActivity" />
     </application>
 
-    <!-- Android 11+에서 전화 앱·브라우저를 Intent로 열 때 "이런 앱이 있는지" 확인할 수 있게 선언 -->
+    <!-- 전화 앱·브라우저를 열 수 있게 선언 -->
     <queries>
         <intent>
             <action android:name="android.intent.action.DIAL" />

@@ -1,5 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- 다크 모드 테마 (지금은 기본값 그대로) -->
-    <style name="Base.Theme.SEMESH" parent="Theme.Material3.DayNight">
-    </style>
+    <!-- 다크 모드에서도 밝은 테마를 그대로 씀 (values/themes.xml) -->
+    <style name="Base.Theme.SEMESH" parent="SEMESH.LightTheme" />
 </resources>

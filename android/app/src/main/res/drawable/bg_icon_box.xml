@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 메뉴 아이콘 뒤 연한 파랑 네모 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/primary_light" />
+    <corners android:radius="14dp" />
+</shape>

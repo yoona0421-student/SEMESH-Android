@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 안전 진단 화면 (4단계)
-     한 화면 안에 단계별 묶음(LinearLayout) 4개를 만들어 두고,
-     지금 단계만 VISIBLE, 나머지는 GONE으로 숨기는 방식.
-     (화면을 4개 따로 만드는 것보다 입력값을 넘기기 쉬움) -->
+<!-- 안전 진단: 단계 4개 중 지금 단계만 보이고 나머지는 숨김 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -42,7 +39,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- ========== 1단계: 기본 정보 ========== -->
+            <!-- 1단계: 기본 정보 -->
             <LinearLayout
                 android:id="@+id/step1"
                 android:layout_width="match_parent"
@@ -109,9 +106,23 @@
                     android:layout_height="wrap_content"
                     android:hint="예: 25000"
                     android:inputType="number" />
+
+                <!-- 선택 입력: 집주인 대출 (HUG 기준 계산에 필요) -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="집주인 대출 (등기부 근저당 채권최고액, 만원) · 선택" />
+
+                <EditText
+                    android:id="@+id/edtLoan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="모르면 비워 두세요 (0으로 계산)"
+                    android:inputType="number" />
             </LinearLayout>
 
-            <!-- ========== 2단계: 자가 점검 (계약 전 서류 확인) ========== -->
+            <!-- 2단계: 자가 점검 -->
             <LinearLayout
                 android:id="@+id/step2"
                 android:layout_width="match_parent"
@@ -149,7 +160,7 @@
                     android:text="전세보증금반환보증 가입이 가능하다" />
             </LinearLayout>
 
-            <!-- ========== 3단계: 계약서 체크 ========== -->
+            <!-- 3단계: 계약서 체크 -->
             <LinearLayout
                 android:id="@+id/step3"
                 android:layout_width="match_parent"
@@ -187,12 +198,13 @@
                     android:text="잔금 당일 전입신고·확정일자를 받을 수 있다" />
             </LinearLayout>
 
-            <!-- ========== 4단계: 결과 ========== -->
+            <!-- 4단계: 결과 -->
             <LinearLayout
                 android:id="@+id/step4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
+                android:padding="16dp"
                 android:visibility="gone">
 
                 <TextView

@@ -2,42 +2,39 @@ package kr.ac.baekseok.semesh
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
-// 가이드 메뉴 화면: GuideData의 주제마다 버튼을 하나씩 만들고,
-// 누르면 GuideDetailActivity로 "몇 번째 주제인지"를 넘겨준다.
+// 가이드 메뉴: 카드를 누르면 상세 화면으로 주제 번호를 넘김
 class GuideActivity : AppCompatActivity() {
 
-    private lateinit var menuContainer: LinearLayout
-    private lateinit var btnGuideBack: Button
+    private lateinit var cards: Array<LinearLayout>
+    private lateinit var btnGuideBack: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_guide)
         title = getString(R.string.title_guide)
 
-        menuContainer = findViewById(R.id.menuContainer)
+        // 카드 순서 = GuideData.kt 주제 순서
+        cards = arrayOf(
+            findViewById(R.id.guide0), findViewById(R.id.guide1), findViewById(R.id.guide2),
+            findViewById(R.id.guide3), findViewById(R.id.guide4), findViewById(R.id.guide5),
+            findViewById(R.id.guide6)
+        )
         btnGuideBack = findViewById(R.id.btnGuideBack)
 
-        // 주제 수만큼 버튼 만들기
-        // XML에 버튼을 7개 적는 대신, 코드에서 Button(this)로 만들어 addView로 붙인다.
-        for (i in GuideData.topics.indices) {
-            val btn = Button(this)
-            btn.text = GuideData.topics[i].title
-            btn.textSize = 18f
-            btn.setOnClickListener {
+        for (i in 0 until cards.size) {
+            cards[i].setOnClickListener {
                 val intent = Intent(applicationContext, GuideDetailActivity::class.java)
-                // putExtra: 다음 화면에 값을 같이 보낸다 ("topic"이라는 이름표로 번호 i를 보냄)
-                intent.putExtra("topic", i)
+                intent.putExtra("topic", i)   // "topic"이라는 이름으로 번호 i를 보냄
                 startActivity(intent)
             }
-            menuContainer.addView(btn)
         }
 
         btnGuideBack.setOnClickListener {
             finish()
         }
-    }//onCreate()
-}//GuideActivity
+    }
+}

@@ -10,8 +10,12 @@
     <!-- 메인 화면 -->
     <string name="main_location_label">내 위치</string>
     <string name="main_location_none">아직 위치를 확인하지 않았어요</string>
-    <string name="main_btn_location">내 위치로 확인하기</string>
-    <string name="main_card_title">우리 동네 위험도</string>
+    <string name="main_btn_location">내 위치 찾기</string>
+    <string name="main_btn_relocate">다시 찾기</string>
+    <string name="main_headline">계약하려는 동네,\n안전한지 확인해 볼까요?</string>
+    <string name="main_tagline">계약 전, 계약 후 반드시 확인하세요</string>
+    <string name="main_detail_none">[내 위치 찾기]를 누르면 우리 동네 위험등급이 표시돼요.</string>
+    <string name="main_help">전세 피해 상담 <b>1533-8119</b> · HUG 전세피해지원센터</string>
     <string name="main_btn_map">지도에서 보기</string>
     <string name="main_btn_diagnosis">안전 진단 하기</string>
     <string name="main_btn_guide">예방 가이드</string>

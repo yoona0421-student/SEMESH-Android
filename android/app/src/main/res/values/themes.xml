@@ -1,8 +1,47 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- 앱 전체 테마. 수업 예제는 NoActionBar였지만, 화면마다 제목(title)을 보여주려고 ActionBar가 있는 테마(Material3.DayNight)를 씀 -->
-    <style name="Base.Theme.SEMESH" parent="Theme.Material3.DayNight">
-        <!-- 디자인 단계에서 색을 여기에 정함 (예: colorPrimary) -->
+    <!-- 앱 전체 테마 (다크 모드에서도 밝은 화면 유지) -->
+    <style name="SEMESH.LightTheme" parent="Theme.Material3.Light">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/text_main</item>
+        <!-- 제목 줄: 흰 바탕 + 그림자 -->
+        <item name="actionBarStyle">@style/SEMESH.ActionBar</item>
+        <!-- 맨 위 상태 표시줄(시계·배터리)도 흰 바탕 + 진한 아이콘 -->
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:windowBackground">@color/bg_main</item>
+        <!-- 앱 전체 글꼴 (res/font/pretendard.xml) -->
+        <item name="android:fontFamily">@font/pretendard</item>
+        <item name="fontFamily">@font/pretendard</item>
     </style>
 
+    <style name="Base.Theme.SEMESH" parent="SEMESH.LightTheme" />
     <style name="Theme.SEMESH" parent="Base.Theme.SEMESH" />
+
+    <!-- 제목 줄 모양 -->
+    <style name="SEMESH.ActionBar" parent="Widget.Material3.ActionBar.Solid">
+        <item name="background">@color/white</item>
+        <item name="elevation">2dp</item>
+        <item name="titleTextStyle">@style/SEMESH.ActionBarTitle</item>
+    </style>
+
+    <style name="SEMESH.ActionBarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_main</item>
+        <item name="android:fontFamily">@font/pretendard</item>
+    </style>
+
+    <!-- 메인 화면용: 제목 줄만 없음 -->
+    <style name="Theme.SEMESH.NoActionBar" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:windowBackground">@color/bg_main</item>
+        <item name="android:statusBarColor">@color/bg_main</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <!-- 앱 전체 글꼴 (res/font/pretendard.xml) -->
+        <item name="android:fontFamily">@font/pretendard</item>
+        <item name="fontFamily">@font/pretendard</item>
+    </style>
 </resources>

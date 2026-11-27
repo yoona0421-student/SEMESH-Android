@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 가이드 상세 화면: [안내 문장] [체크 진행도] [항목들(코드에서 추가)] [출처] -->
+<!-- 가이드 상세: 안내 → 진행도 → 항목(코드에서 추가) → 출처 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"

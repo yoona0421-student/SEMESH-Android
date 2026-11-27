@@ -3,8 +3,22 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- 위험도 카드 배경색 (지도 색과 같은 계열을 연하게) -->
+    <!-- 웹사이트·Figma와 같은 색 -->
+    <color name="primary">#1756C8</color>        <!-- 웹 CSS 변수 primary -->
+    <color name="primary_dark">#1042A8</color>   <!-- 웹 CSS 변수 primary-dark -->
+    <color name="primary_light">#DBEAFE</color>  <!-- 웹 CSS 변수 primary-light -->
+    <color name="bg_main">#F5F8FF</color>        <!-- 웹 CSS 변수 bg-main (화면 배경) -->
+    <color name="card_bg">#FFFFFF</color>        <!-- 웹 CSS 변수 card-bg -->
+    <color name="text_main">#0A0F1E</color>      <!-- 웹 CSS 변수 text-main -->
+    <color name="text_sub">#5A6A8A</color>       <!-- 웹 CSS 변수 text-sub -->
+    <color name="logo_blue">#4E8AF4</color>      <!-- 웹 로고 'SE' 글자색 -->
+
+    <!-- 위험도 배경색 (지도 색과 같은 계열을 연하게) -->
     <color name="risk_high">#FADBD8</color>  <!-- 고위험: 연한 빨강 -->
     <color name="risk_mid">#FCEFC7</color>   <!-- 주의: 연한 노랑 -->
     <color name="risk_low">#D5F0DE</color>   <!-- 안전: 연한 초록 -->
+    <!-- 위험도 글자색 (연한 배경 위에서 읽히도록 진하게) -->
+    <color name="risk_high_text">#C0392B</color>
+    <color name="risk_mid_text">#B7791F</color>
+    <color name="risk_low_text">#1E8449</color>
 </resources>
