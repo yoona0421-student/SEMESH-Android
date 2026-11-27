@@ -109,6 +109,20 @@
                     android:layout_height="wrap_content"
                     android:hint="예: 25000"
                     android:inputType="number" />
+
+                <!-- 선택 입력: HUG 보증 기준은 (보증금 + 선순위채권) ÷ 주택가격 이라서 집주인 대출도 받는다 -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="집주인 대출 (등기부 근저당 채권최고액, 만원) · 선택" />
+
+                <EditText
+                    android:id="@+id/edtLoan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="모르면 비워 두세요 (0으로 계산)"
+                    android:inputType="number" />
             </LinearLayout>
 
             <!-- ========== 2단계: 자가 점검 (계약 전 서류 확인) ========== -->
@@ -193,6 +207,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
+                android:padding="16dp"
                 android:visibility="gone">
 
                 <TextView
