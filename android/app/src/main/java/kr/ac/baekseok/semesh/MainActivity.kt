@@ -46,6 +46,8 @@ class MainActivity : AppCompatActivity() {
     private var myLng: Double? = null
     private var myCode: String? = null     // 시군구 코드 (예: "11500")
     private var myDong: String? = null     // 서울이면 동 그룹 이름 (예: "화곡동")
+    private var myPlace: String? = null    // 화면에 보여 준 지역 이름 (예: "서울 강서구 화곡동") → 안전 진단에 넘김
+    private var myGrade: String? = null    // 위험등급 (서울은 동 기준) → 안전 진단에 넘김
 
     private val REQ_LOCATION = 100         // 권한 요청 번호 (결과가 돌아올 때 어떤 요청이었는지 구분용)
 
@@ -95,6 +97,9 @@ class MainActivity : AppCompatActivity() {
         }
         btnDiagnosis.setOnClickListener {
             val intent = Intent(applicationContext, DiagnosisActivity::class.java)
+            // 내 지역을 찾았으면 진단 결과에 참고로 보여 주도록 같이 넘긴다 (못 찾았으면 null → 진단 화면에서 안내)
+            intent.putExtra("place", myPlace)
+            intent.putExtra("grade", myGrade)
             startActivity(intent)
         }
         btnGuide.setOnClickListener {
@@ -259,6 +264,8 @@ class MainActivity : AppCompatActivity() {
         val place = "${r.sido} ${r.sigungu}" + (if (d != null) " ${d.dong}" else "")
         tvLocation.text = place
         tvRegion.text = place
+        myPlace = place
+        myGrade = d?.grade ?: r.grade
 
         val sb = StringBuilder()
         sb.append("[${r.sigungu}] ${r.grade} · 전국 255곳 중 ${r.rank}위\n")
